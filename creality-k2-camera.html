@@ -91,7 +91,7 @@
   <body>
     <header>
       <label for="host">Printer</label>
-      <input id="host" value="192.168.68.120" autocomplete="off">
+      <input id="host" placeholder="192.168.x.x or printer.local" autocomplete="off" autofocus>
       <button id="connect">Connect</button>
       <button id="disconnect" disabled>Disconnect</button>
       <span id="status">Idle</span>
@@ -102,7 +102,7 @@
     </main>
 
     <footer>
-      WebRTC signalling: <span id="endpoint">http://192.168.68.120:8000/call/webrtc_local</span>
+      WebRTC signalling: <span id="endpoint">Enter a printer address</span>
     </footer>
 
     <script>
@@ -121,6 +121,7 @@
 
       const endpointFor = () => {
         const host = hostInput.value.trim();
+        if (!host) throw new Error("Enter a printer address");
         return `http://${host}:8000/call/webrtc_local`;
       };
 
